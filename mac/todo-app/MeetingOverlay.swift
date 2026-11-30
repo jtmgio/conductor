@@ -171,15 +171,34 @@ struct AlertCard: View {
     }
 }
 
+/// How long an alert takes to arrive. The dim fades in and the card eases up over this,
+/// and the chime waits for it, so the alert lands as a tap on the shoulder, not a jump scare.
+let alertFadeIn: TimeInterval = 0.9
+
 struct AlertBackdrop<Content: View>: View {
     @ViewBuilder let content: Content
+    @State private var arrived = false
     var body: some View {
         ZStack {
-            Color(red: 12 / 255, green: 12 / 255, blue: 11 / 255).opacity(0.82)
+            Color(red: 12 / 255, green: 12 / 255, blue: 11 / 255).opacity(0.55)
             content
+                .offset(y: arrived ? 0 : 24)
+                .opacity(arrived ? 1 : 0)
         }
         .ignoresSafeArea()
+        .onAppear { withAnimation(.easeOut(duration: alertFadeIn)) { arrived = true } }
     }
+}
+
+/// Fades freshly built alert panels in from transparent, then runs `done` (the chime).
+@MainActor
+func fadeInAlertPanels(_ panels: [NSPanel], then done: (() -> Void)? = nil) {
+    panels.forEach { $0.alphaValue = 0 }
+    NSAnimationContext.runAnimationGroup({ ctx in
+        ctx.duration = alertFadeIn
+        ctx.timingFunction = CAMediaTimingFunction(name: .easeOut)
+        panels.forEach { $0.animator().alphaValue = 1 }
+    }, completionHandler: { done?() })
 }
 
 @MainActor
@@ -197,11 +216,10 @@ final class MeetingOverlay {
         model.meeting = meeting
         model.also = also
         model.now = now
-        if !chimed.contains(meeting.id) {
-            chimed.insert(meeting.id)
-            NSSound(named: "Glass")?.play()
-        }
+        let chime = !chimed.contains(meeting.id)
+        if chime { chimed.insert(meeting.id) }
         buildPanels()
+        fadeInAlertPanels(panels, then: chime ? { NSSound(named: "Glass")?.play() } : nil)
         if screenObserver == nil {
             screenObserver = NotificationCenter.default.addObserver(
                 forName: NSApplication.didChangeScreenParametersNotification, object: nil, queue: .main

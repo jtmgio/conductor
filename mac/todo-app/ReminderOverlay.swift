@@ -100,13 +100,14 @@ final class ReminderOverlay {
 
     var shownId: String? { panels.isEmpty ? nil : model.reminder?.id }
 
-    func show(_ r: Reminder, onPrimary: @escaping () -> Void, onSecondary: @escaping () -> Void,
+    func show(_ r: Reminder, chime: Bool, onPrimary: @escaping () -> Void, onSecondary: @escaping () -> Void,
               onEscape: @escaping () -> Void) {
         self.onPrimary = onPrimary
         self.onSecondary = onSecondary
         self.onEscape = onEscape
         model.reminder = r
         buildPanels()
+        fadeInAlertPanels(panels, then: chime ? { NSSound(named: "Glass")?.play() } : nil)
     }
 
     func hide() {

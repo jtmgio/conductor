@@ -65,12 +65,11 @@ final class ReminderWatcher {
             return
         }
         if overlay.shownId == due.id { return }
-        if !schedule.hasChimed(due.id) {
-            schedule.markChimed(due.id)
-            NSSound(named: "Glass")?.play()
-        }
+        let chime = !schedule.hasChimed(due.id)
+        if chime { schedule.markChimed(due.id) }
         overlay.show(
             due,
+            chime: chime,
             onPrimary: { [weak self] in self?.primary(due) },
             onSecondary: { [weak self] in
                 due.isCritical ? self?.snooze(due.id) : self?.ack(due.id)
