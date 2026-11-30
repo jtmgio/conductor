@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getServerSession } from "next-auth";
+import { getServerSession } from "@/lib/session";
 import { authOptions } from "@/lib/auth";
 import { getScheduleBlocks, getTimeLabel, getOffClockMessage, timeToMinutes, minutesToTime, localNow } from "@/lib/schedule";
 import { rebalanceBlocks } from "@/lib/schedule-rebalance";

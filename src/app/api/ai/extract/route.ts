@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getServerSession } from "next-auth";
+import { getServerSession } from "@/lib/session";
 import { authOptions } from "@/lib/auth";
 import { assembleContext } from "@/lib/ai-context";
 import { createCompletion, type AIContentBlock, getDefaultTextModel, DEFAULT_CLAUDE_MODEL } from "@/lib/ai-provider";

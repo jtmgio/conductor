@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { getServerSession } from "next-auth";
+import { getServerSession } from "@/lib/session";
 import { authOptions } from "@/lib/auth";
 import { getScheduleBlocks, invalidateScheduleCache, localNow, timeToMinutes } from "@/lib/schedule";
 import { today, formatDateOnly } from "@/lib/dates";
