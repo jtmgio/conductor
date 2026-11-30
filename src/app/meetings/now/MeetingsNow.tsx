@@ -78,7 +78,7 @@ export function MeetingsNow() {
   // The look is AgendaStrip's "Today's Meetings" card on the Today page, minus the
   // editing controls (delete, prep tasks) — this window is for glancing, not managing.
   return (
-    <div className="h-screen overflow-y-auto bg-[var(--surface)] text-[var(--text-primary)] p-2 max-[380px]:p-0">
+    <div className="h-screen overflow-y-auto bg-[var(--surface)] text-[var(--text-primary)] p-2 pt-10 max-[380px]:p-0 max-[380px]:pt-10">
       <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-raised)] overflow-hidden max-[380px]:rounded-none max-[380px]:border-0">
         <div className="flex items-center gap-2.5 px-4 py-3 min-w-0 max-[380px]:px-3 max-[380px]:py-2">
           <Calendar className="h-4 w-4 shrink-0 text-[var(--accent-blue)]" />
