@@ -370,7 +370,7 @@ export function AgendaStrip({ mode = "strip", sidebarCollapsed = false, onToggle
         className="mb-6 flex items-center gap-2.5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-raised)] px-5 py-4"
       >
         <Calendar className="h-4 w-4 text-[var(--text-tertiary)]" />
-        <span className="text-[13.5px] font-medium text-[var(--text-secondary)]">All meetings done for the day</span>
+        <span className="text-[12px] font-medium text-[var(--text-secondary)]">All meetings done for the day</span>
         <Check className="h-4 w-4 text-emerald-500" />
       </motion.div>
     );
@@ -389,10 +389,10 @@ export function AgendaStrip({ mode = "strip", sidebarCollapsed = false, onToggle
       >
         <div className="flex items-center gap-2.5">
           <Calendar className="h-4 w-4 text-[var(--accent-blue)]" />
-          <span className="text-[14px] font-medium text-[var(--text-primary)]">
+          <span className="text-[12px] font-medium text-[var(--text-primary)]">
             Today&apos;s Meetings
           </span>
-          <span className="text-[13px] text-[var(--text-tertiary)]">
+          <span className="text-[11.5px] text-[var(--text-tertiary)]">
             {formatTime(upcomingMeetings[0].startTime)} – {formatTime(upcomingMeetings[upcomingMeetings.length - 1].endTime)}
           </span>
         </div>
@@ -432,10 +432,10 @@ export function AgendaStrip({ mode = "strip", sidebarCollapsed = false, onToggle
                   >
                     {/* Time column */}
                     <div className="flex flex-col items-end shrink-0 w-[72px] pt-0.5">
-                      <span className={`text-[13px] font-medium ${isCurrent ? "text-[var(--accent-blue)]" : "text-[var(--text-secondary)]"}`}>
+                      <span className={`text-[11.5px] font-medium ${isCurrent ? "text-[var(--accent-blue)]" : "text-[var(--text-secondary)]"}`}>
                         {formatTime(meeting.startTime)}
                       </span>
-                      <span className="text-[11px] text-[var(--text-tertiary)]">
+                      <span className="text-[10px] text-[var(--text-tertiary)]">
                         {formatTime(meeting.endTime)}
                       </span>
                     </div>
@@ -447,17 +447,17 @@ export function AgendaStrip({ mode = "strip", sidebarCollapsed = false, onToggle
                           className="w-2 h-2 rounded-full shrink-0"
                           style={{ backgroundColor: meeting.role.color }}
                         />
-                        <span className="text-[14px] font-medium text-[var(--text-primary)] leading-snug">
+                        <span className="text-[12px] font-medium text-[var(--text-primary)] leading-snug">
                           {meeting.title}
                         </span>
                         {isCurrent && (
-                          <span className="text-[11px] font-medium text-[var(--accent-blue)] bg-[var(--accent-blue)]/10 px-1.5 py-0.5 rounded-full shrink-0">
+                          <span className="text-[10px] font-medium text-[var(--accent-blue)] bg-[var(--accent-blue)]/10 px-1.5 py-0.5 rounded-full shrink-0">
                             NOW
                           </span>
                         )}
                       </div>
 
-                      <div className="flex items-center gap-3 text-[12px] text-[var(--text-tertiary)]">
+                      <div className="flex items-center gap-3 text-[11px] text-[var(--text-tertiary)]">
                         <span>{meeting.role.name}</span>
                       </div>
 
@@ -466,7 +466,7 @@ export function AgendaStrip({ mode = "strip", sidebarCollapsed = false, onToggle
                         <button
                           onClick={() => togglePrepTask(meeting.prepTask!.id, meeting.prepTask!.done)}
                           className={`
-                            mt-2 flex items-center gap-2 text-[13px] group
+                            mt-2 flex items-center gap-2 text-[11.5px] group
                             ${meeting.prepTask.done
                               ? "text-[var(--text-tertiary)] line-through"
                               : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -490,7 +490,7 @@ export function AgendaStrip({ mode = "strip", sidebarCollapsed = false, onToggle
 
                       {/* Follow-up notes */}
                       {meeting.followUpNotes && !isPast && (
-                        <p className="mt-1.5 text-[12px] text-amber-400/80 italic">
+                        <p className="mt-1.5 text-[11px] text-amber-400/80 italic">
                           Bring up: {meeting.followUpNotes.split("\n")[0]}
                         </p>
                       )}
@@ -513,7 +513,7 @@ export function AgendaStrip({ mode = "strip", sidebarCollapsed = false, onToggle
             {/* Footer: link to full meetings history */}
             <Link
               href="/meetings"
-              className="block px-5 py-2.5 text-[13px] text-[var(--text-tertiary)] hover:text-[var(--accent-blue)] border-t border-[var(--border-subtle)] transition-colors"
+              className="block px-5 py-2.5 text-[11.5px] text-[var(--text-tertiary)] hover:text-[var(--accent-blue)] border-t border-[var(--border-subtle)] transition-colors"
             >
               <span className="inline-flex items-center gap-1.5">
                 View all meetings
@@ -549,7 +549,7 @@ function NotificationPrompt() {
 
   return (
     <div className="px-5 pb-3 flex items-center justify-between">
-      <div className="flex items-center gap-2 text-[13px] text-[var(--text-tertiary)]">
+      <div className="flex items-center gap-2 text-[11.5px] text-[var(--text-tertiary)]">
         <Bell className="h-3.5 w-3.5" />
         <span>Get a heads-up before meetings?</span>
       </div>
@@ -559,7 +559,7 @@ function NotificationPrompt() {
             await Notification.requestPermission();
             setShow(false);
           }}
-          className="text-[12px] text-[var(--accent-blue)] hover:underline"
+          className="text-[11px] text-[var(--accent-blue)] hover:underline"
         >
           Enable
         </button>
@@ -568,7 +568,7 @@ function NotificationPrompt() {
             localStorage.setItem("conductor-notif-dismissed", Date.now().toString());
             setShow(false);
           }}
-          className="text-[12px] text-[var(--text-tertiary)] hover:text-[var(--text-secondary)]"
+          className="text-[11px] text-[var(--text-tertiary)] hover:text-[var(--text-secondary)]"
         >
           Not now
         </button>

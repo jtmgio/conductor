@@ -63,7 +63,7 @@ interface Chip {
 
 const HORIZONS: [Horizon, string][] = [["today", "Today"], ["week", "Week"], ["all", "All"]];
 
-const SECTION_LABEL = "text-[11px] uppercase tracking-wider text-[var(--text-tertiary)] font-medium mb-2";
+const SECTION_LABEL = "text-[10px] uppercase tracking-wider text-[var(--text-tertiary)] font-medium mb-2";
 
 function plural(n: number, word: string) {
   return `${n} ${word}${n === 1 ? "" : "s"}`;
@@ -84,7 +84,7 @@ function Segmented<T extends string>({ options, value, onChange }: { options: [T
           <button
             key={v}
             onClick={() => onChange(v)}
-            className="text-[13px] font-medium px-3 py-1 rounded-full transition-all"
+            className="text-[11.5px] font-medium px-3 py-1 rounded-full transition-all"
             style={{
               background: selected ? "var(--surface)" : "transparent",
               color: selected ? "var(--text-primary)" : "var(--text-tertiary)",
@@ -133,7 +133,7 @@ function Picker({ placeholder, options, value, onChange }: { placeholder: string
         }}
         aria-haspopup="listbox"
         aria-expanded={open}
-        className="inline-flex items-center gap-1.5 text-[13px] font-medium px-3 py-1 rounded-full transition-all"
+        className="inline-flex items-center gap-1.5 text-[11.5px] font-medium px-3 py-1 rounded-full transition-all"
         style={{
           background: selected ? "var(--surface)" : "transparent",
           color: selected ? "var(--text-primary)" : "var(--text-tertiary)",
@@ -158,27 +158,27 @@ function Picker({ placeholder, options, value, onChange }: { placeholder: string
               if (e.key === "Enter" && shown.length > 0) pick(shown[0].value);
             }}
             placeholder={`Type to filter ${placeholder.toLowerCase()}…`}
-            className="mb-1 w-full rounded-md bg-transparent px-2 py-1.5 text-[13px] outline-none"
+            className="mb-1 w-full rounded-md bg-transparent px-2 py-1.5 text-[11.5px] outline-none"
             style={{ color: "var(--text-primary)", border: "1px solid var(--border-subtle)" }}
           />
           <ul role="listbox" className="max-h-64 overflow-y-auto">
             {!query && (
               <li>
-                <button role="option" aria-selected={value === null} onClick={() => pick(null)} className="flex min-h-[36px] w-full items-center gap-2 rounded-md px-2 text-left text-[13px] hover:bg-[var(--surface-raised)]" style={{ color: "var(--text-secondary)" }}>
+                <button role="option" aria-selected={value === null} onClick={() => pick(null)} className="flex min-h-[36px] w-full items-center gap-2 rounded-md px-2 text-left text-[11.5px] hover:bg-[var(--surface-raised)]" style={{ color: "var(--text-secondary)" }}>
                   <span className="w-3" />All
                 </button>
               </li>
             )}
             {shown.map((o) => (
               <li key={o.value ?? "all"}>
-                <button role="option" aria-selected={o.value === value} onClick={() => pick(o.value)} className="flex min-h-[36px] w-full items-center gap-2 rounded-md px-2 text-left text-[13px] hover:bg-[var(--surface-raised)]" style={{ color: o.value === value ? "var(--text-primary)" : "var(--text-secondary)" }}>
+                <button role="option" aria-selected={o.value === value} onClick={() => pick(o.value)} className="flex min-h-[36px] w-full items-center gap-2 rounded-md px-2 text-left text-[11.5px] hover:bg-[var(--surface-raised)]" style={{ color: o.value === value ? "var(--text-primary)" : "var(--text-secondary)" }}>
                   {o.value === value ? <Check className="h-3 w-3" /> : <span className="w-3" />}
                   {o.color && <span className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ backgroundColor: o.color }} />}
                   <span className="truncate">{o.label}</span>
                 </button>
               </li>
             ))}
-            {query && shown.length === 0 && <li className="px-2 py-1.5 text-[13px]" style={{ color: "var(--text-tertiary)" }}>No match</li>}
+            {query && shown.length === 0 && <li className="px-2 py-1.5 text-[11.5px]" style={{ color: "var(--text-tertiary)" }}>No match</li>}
           </ul>
         </div>
       )}
@@ -190,8 +190,8 @@ function RowDates({ task, today }: { task: BoardRow; today: string }) {
   const { planned, due } = rowDates(task.scheduledFor, task.dueDate, today);
   return (
     <>
-      {planned && <span className="shrink-0 text-[12px] font-medium" style={{ color: task.role.color }}>{planned}</span>}
-      {due && <span className="shrink-0 text-[12px] text-[var(--text-tertiary)]">{due}</span>}
+      {planned && <span className="shrink-0 text-[11px] font-medium" style={{ color: task.role.color }}>{planned}</span>}
+      {due && <span className="shrink-0 text-[11px] text-[var(--text-tertiary)]">{due}</span>}
     </>
   );
 }
@@ -220,20 +220,20 @@ function BlockedRow({ task, today, onTick, onOpen }: { task: StuckRow; today: st
         <div className="flex min-w-0 items-center gap-2.5">
           <TaskKeyChip task={task} role={task.role} variant="inline" className="shrink-0" />
           <span className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ backgroundColor: task.role.color }} />
-          <span className="min-w-0 flex-1 truncate text-[14px] text-[var(--text-secondary)]">{task.title}</span>
+          <span className="min-w-0 flex-1 truncate text-[12px] text-[var(--text-secondary)]">{task.title}</span>
           {task.project && (
-            <span className="hidden shrink-0 items-center gap-1 rounded-full border border-[var(--border-subtle)] px-2 py-0.5 text-[11px] text-[var(--text-tertiary)] sm:inline-flex">
+            <span className="hidden shrink-0 items-center gap-1 rounded-full border border-[var(--border-subtle)] px-2 py-0.5 text-[10px] text-[var(--text-tertiary)] sm:inline-flex">
               <FolderKanban className="h-3 w-3" />
               {task.project.name}
             </span>
           )}
-          <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-amber-400/10 px-2 py-0.5 text-[11px] font-medium text-amber-400">
+          <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-amber-400/10 px-2 py-0.5 text-[10px] font-medium text-amber-400">
             <Lock className="h-3 w-3" />
             {task.days !== null ? plural(task.days, "day") : "blocked"}
           </span>
           <RowDates task={task} today={today} />
         </div>
-        <p className="mt-1 line-clamp-2 text-[12px] leading-snug text-[var(--text-tertiary)]">
+        <p className="mt-1 line-clamp-2 text-[11px] leading-snug text-[var(--text-tertiary)]">
           {task.blockedReason || "No reason given — open it and say what it's waiting on."}
         </p>
       </div>
@@ -269,18 +269,18 @@ function TaskRow({ task, today, note, onTick, onOpen }: { task: BoardRow; today:
         <div className="flex min-w-0 items-center gap-2.5">
           <TaskKeyChip task={task} role={task.role} variant="inline" className="shrink-0" />
           <span className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ backgroundColor: task.role.color }} />
-          <span className="min-w-0 flex-1 truncate text-[14px] text-[var(--text-primary)]">{task.title}</span>
+          <span className="min-w-0 flex-1 truncate text-[12px] text-[var(--text-primary)]">{task.title}</span>
           {task.priority === "urgent" && <Flame className="h-3.5 w-3.5 shrink-0 text-red-400" aria-label="Urgent" />}
           {task.project && (
-            <span className="hidden shrink-0 items-center gap-1 rounded-full border border-[var(--border-subtle)] px-2 py-0.5 text-[11px] text-[var(--text-secondary)] sm:inline-flex">
+            <span className="hidden shrink-0 items-center gap-1 rounded-full border border-[var(--border-subtle)] px-2 py-0.5 text-[10px] text-[var(--text-secondary)] sm:inline-flex">
               <FolderKanban className="h-3 w-3" />
               {task.project.name}
             </span>
           )}
-          {note && <span className="shrink-0 text-[12px] text-[var(--text-secondary)]">{note}</span>}
+          {note && <span className="shrink-0 text-[11px] text-[var(--text-secondary)]">{note}</span>}
           <RowDates task={task} today={today} />
         </div>
-        {blurb && <p className="mt-1 line-clamp-2 text-[12px] leading-snug text-[var(--text-tertiary)]">{blurb}</p>}
+        {blurb && <p className="mt-1 line-clamp-2 text-[11px] leading-snug text-[var(--text-tertiary)]">{blurb}</p>}
       </div>
     </motion.div>
   );
@@ -290,7 +290,7 @@ function WaitingLine({ row }: { row: WaitingRow }) {
   return (
     <div className="flex min-h-[44px] items-center gap-2.5 pl-11 pr-3">
       <span className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ backgroundColor: row.roleColor }} />
-      <span className="min-w-0 flex-1 truncate text-[14px] text-[var(--text-secondary)]">
+      <span className="min-w-0 flex-1 truncate text-[12px] text-[var(--text-secondary)]">
         waiting on {row.waitingOn} for {row.title} · {plural(row.daysWaiting, "day")}
       </span>
     </div>
@@ -521,7 +521,7 @@ export function DispatchBoard() {
         <button
           onClick={toggleWaiting}
           aria-pressed={showWaiting}
-          className="text-[13px] font-medium px-3 py-1 rounded-full transition-all"
+          className="text-[11.5px] font-medium px-3 py-1 rounded-full transition-all"
           style={{
             background: showWaiting ? "var(--surface)" : "transparent",
             color: showWaiting ? "var(--text-primary)" : "var(--text-tertiary)",
@@ -582,7 +582,7 @@ export function DispatchBoard() {
             {data.more && !expanded && !role && (
               <button
                 onClick={() => setExpanded(true)}
-                className="mt-1 min-h-[44px] pl-11 text-[13px] text-[var(--text-tertiary)] transition-colors hover:text-[var(--text-secondary)]"
+                className="mt-1 min-h-[44px] pl-11 text-[11.5px] text-[var(--text-tertiary)] transition-colors hover:text-[var(--text-secondary)]"
               >
                 more
               </button>
@@ -641,7 +641,7 @@ export function DispatchBoard() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.3 }}
-              className="py-6 text-[14px] text-[var(--text-tertiary)]"
+              className="py-6 text-[12px] text-[var(--text-tertiary)]"
             >
               Nothing needs you right now.
             </motion.p>
